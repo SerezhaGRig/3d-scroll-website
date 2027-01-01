@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER 05 — 520 GSM Heavyweight Hoodie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-mark">ATELIER 05 &middot; 520 GSM</div>
+      <div class="loader-bar-track">
+        <div id="loaderBar" class="loader-bar-fill"></div>
+      </div>
+      <div id="loaderText" class="loader-text">Loading sequence 0%</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>ATELIER 05</span>
+    </div>
+    <nav class="nav-switch" aria-label="Switch animation">
+      <a href="../index.html" class="nav-link">Watch</a>
+      <span class="nav-sep"></span>
+      <a href="../jewelry/index.html" class="nav-link">Jewelry</a>
+      <span class="nav-sep"></span>
+      <a href="../perfume/index.html" class="nav-link">Perfume</a>
+      <span class="nav-sep"></span>
+      <a href="index.html" class="nav-link is-active">Hoodie</a>
+    </nav>
+    <div class="header-meta">
+      <span id="frameCounter" class="mono">001 / 120</span>
+      <span class="divider"></span>
+      <span id="scrollPct" class="mono">0%</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="scrollTrack" class="scroll-track" aria-label="Scrollable hoodie animation">
+      <div class="sticky-stage">
+        <canvas id="hoodieCanvas"></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <!-- Beat 01: Hero Closed -->
+        <article class="story-beat beat-hero" data-start="0.00" data-end="0.14" data-fade="0.04">
+          <p class="eyebrow">HEAVYWEIGHT APPAREL &middot; 120-FRAME SEQUENCE</p>
+          <h1>Cut with weight.</h1>
+          <p class="subcopy">Scroll slowly to separate panels, rotate 360&deg;, and inspect every tailored seam of the 520 GSM silhouette.</p>
+          <div class="scroll-cue">
+            <span>Scroll</span>
+            <span class="cue-line"></span>
+          </div>
+        </article>
+
+        <!-- Beat 02: Panel Separation -->
+        <article class="story-beat beat-top-left" data-start="0.19" data-end="0.40" data-fade="0.05">
+          <p class="eyebrow">01 &middot; CONSTRUCTION</p>
+          <h2>Drop shoulder, boxy drape.</h2>
+          <p class="subcopy">
+            The double-layered hood, kangaroo pocket, cotton drawcords with brass aglets,
+            rib-knit cuffs, and waistband lift free from the torso shell.
+          </p>
+        </article>
+
+        <!-- Beat 03: Back Crest Reveal -->
+        <article class="story-beat beat-right-mid" data-start="0.48" data-end="0.72" data-fade="0.05">
+          <p class="eyebrow">02 &middot; 360&deg; SILHOUETTE</p>
+          <h2>Finished front to back.</h2>
+          <p class="subcopy">
+            Full turntable rotation reveals the slumped rear cowl, voluminous sleeve taper,
+            and tonal embossed ATELIER 05 back crest.
+          </p>
+        </article>
+
+        <!-- Beat 04: Profile -->
+        <article class="story-beat beat-bottom-left" data-start="0.75" data-end="0.86" data-fade="0.04">
+          <p class="eyebrow">03 &middot; MATERIAL</p>
+          <h2>Stone-washed fleece.</h2>
+          <p class="subcopy">
+            Matte cotton sheen, ambient-occlusion crease shading, and vertical rib-knit hem tension
+            lit by chiaroscuro side-grazing softboxes.
+          </p>
+        </article>
+
+        <!-- Beat 05: Finale -->
+        <article class="story-beat beat-bottom-right" data-start="0.89" data-end="1.00" data-fade="0.04">
+          <p class="eyebrow">04 &middot; FINALE</p>
+          <h2>Stitched as one.</h2>
+          <p class="subcopy">Rendered in Blender 5.2 Cycles CUDA and scrubbed smoothly on HTML5 Canvas.</p>
+        </article>
+
+        <div class="control-dock" aria-label="Sequence playback controls">
+          <button id="playBtn" class="play-btn" type="button" aria-label="Play animation preview">
+            <span id="playIcon" class="play-icon">&#9654;</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <input
+            id="scrubRange"
+            class="scrub-range"
+            type="range"
+            min="0"
+            max="119"
+            step="1"
+            value="0"
+            aria-label="Scrub animation frame"
+          />
+          <button id="topBtn" class="reset-btn" type="button" title="Back to top">Top</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-section">
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Fabric</span>
+          <span class="spec-value">520 GSM Cotton Fleece</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Colorway</span>
+          <span class="spec-value">Raw Stone / Dove Taupe</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Frames</span>
+          <span class="spec-value">120 WebP &middot; 1280&times;720</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Renderer</span>
+          <span class="spec-value">Blender 5.2 Cycles</span>
+        </div>
+      </div>
+      <p class="specs-note">
+        Source scene: <code>hoodie/blender/luxury_hoodie.blend</code> &middot; Build script:
+        <code>hoodie/blender/build_hoodie.py</code> &middot; Frames: <code>hoodie/frames/frame_0001.webp – frame_0120.webp</code>
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

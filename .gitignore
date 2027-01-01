@@ -1,0 +1,65 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Environment files & local-only config (real deployment values live here)
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+
+# Credentials & keys
+.aws/
+.ssh/
+credentials
+credentials.*
+*credentials*.json
+*credentials*.csv
+*accessKeys*.csv
+*service-account*.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+
+# Infrastructure state (can contain secrets and account IDs)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+cdk.out/
+
+# Blender output: .blend files and preview PNGs embed absolute local paths.
+# Regenerate with the build_*.py scripts.
+*.blend
+*.blend[0-9]*
+**/blender/previews/
+__pycache__/
+*.py[cod]
+
+# Experimental mobile sequences, not loaded by the app
+public/sequences-fast/
+public/sequences-1080p-fast/
+
+# Logs, editors & OS files
+*.log
+logs/
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp

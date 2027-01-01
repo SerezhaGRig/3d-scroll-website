@@ -1,0 +1,439 @@
+:root {
+  --bg: #000000;
+  --text: #f3efe9;
+  --muted: rgba(243, 239, 233, 0.62);
+  --faint: rgba(243, 239, 233, 0.22);
+  --gold: #d8a27a;
+  --line: rgba(255, 255, 255, 0.11);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preloader */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #000000;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-inner {
+  width: min(320px, 78vw);
+  text-align: center;
+}
+
+.loader-mark {
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(216, 162, 122, 0.4), var(--gold));
+  transition: width 0.12s linear;
+}
+
+.loader-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Fixed header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 20px clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--text);
+}
+
+.brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(216, 162, 122, 0.65);
+}
+
+.header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.header-meta .divider {
+  width: 1px;
+  height: 11px;
+  background: var(--line);
+}
+
+.nav-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 15, 19, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text);
+}
+
+.nav-sep {
+  width: 1px;
+  height: 10px;
+  background: var(--line);
+}
+
+/* Scroll runway & sticky canvas */
+.scroll-track {
+  position: relative;
+  height: 520vh;
+  background: var(--bg);
+}
+
+.sticky-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000000;
+}
+
+#watchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 18%);
+}
+
+/* Story beat typography */
+.story-beat {
+  position: absolute;
+  z-index: 10;
+  max-width: min(440px, 84vw);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(18px);
+  will-change: opacity, transform;
+}
+
+.eyebrow {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.story-beat h1,
+.story-beat h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.story-beat h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+}
+
+.story-beat h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+.subcopy {
+  font-size: clamp(0.84rem, 1.1vw, 0.96rem);
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+/* Careful placement so watch silhouette always stays unobstructed */
+.beat-hero {
+  left: clamp(22px, 5vw, 68px);
+  bottom: clamp(88px, 12vh, 130px);
+}
+
+.beat-top-left {
+  left: clamp(22px, 5vw, 68px);
+  top: clamp(78px, 11vh, 118px);
+}
+
+.beat-top-center {
+  left: 50%;
+  top: clamp(66px, 9.5vh, 102px);
+  transform: translate(-50%, 18px);
+  text-align: center;
+  max-width: min(560px, 88vw);
+}
+
+.beat-bottom-left {
+  left: clamp(22px, 5vw, 68px);
+  bottom: clamp(86px, 12vh, 124px);
+}
+
+.beat-bottom-right {
+  right: clamp(22px, 5vw, 68px);
+  bottom: clamp(86px, 12vh, 124px);
+  text-align: right;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 233, 0.5);
+}
+
+.cue-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* Compact interactive scrubber dock */
+.control-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(12, 13, 16, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  width: min(440px, 88vw);
+}
+
+.play-btn,
+.reset-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.play-btn:hover,
+.reset-btn:hover {
+  color: var(--gold);
+}
+
+.play-icon {
+  font-size: 0.62rem;
+  color: var(--gold);
+}
+
+.scrub-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.scrub-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(216, 162, 122, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.scrub-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.scrub-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(216, 162, 122, 0.22);
+}
+
+/* Specs footer */
+.specs-section {
+  position: relative;
+  z-index: 20;
+  padding: 72px clamp(22px, 6vw, 80px) 84px;
+  border-top: 1px solid var(--line);
+  background: #020203;
+}
+
+.specs-grid {
+  max-width: 1080px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 28px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spec-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.spec-value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--text);
+}
+
+.specs-note {
+  max-width: 1080px;
+  margin: 0 auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.specs-note code {
+  color: rgba(243, 239, 233, 0.88);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 680px) {
+  .scroll-track {
+    height: 440vh;
+  }
+
+  .beat-bottom-right {
+    text-align: left;
+    left: 22px;
+    right: auto;
+  }
+
+  .control-dock {
+    padding: 8px 13px;
+    gap: 10px;
+  }
+}

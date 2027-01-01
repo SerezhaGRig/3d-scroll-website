@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Lumière — Exploded Solitaire Halo Ring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle initial preload overlay -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-mark">MAISON LUMIÈRE</div>
+      <div class="loader-bar-track">
+        <div id="loaderBar" class="loader-bar-fill"></div>
+      </div>
+      <div id="loaderText" class="loader-text">Loading sequence 0%</div>
+    </div>
+  </div>
+
+  <!-- Minimal top bar with switcher to Watch animation -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>MAISON LUMIÈRE</span>
+    </div>
+    <nav class="nav-switch" aria-label="Switch animation">
+      <a href="../index.html" class="nav-link">Watch</a>
+      <span class="nav-sep"></span>
+      <a href="index.html" class="nav-link is-active">Jewelry</a>
+      <span class="nav-sep"></span>
+      <a href="../perfume/index.html" class="nav-link">Perfume</a>
+      <span class="nav-sep"></span>
+      <a href="../hoodie/index.html" class="nav-link">Hoodie</a>
+    </nav>
+    <div class="header-meta">
+      <span id="frameCounter" class="mono">001 / 120</span>
+      <span class="divider"></span>
+      <span id="scrollPct" class="mono">0%</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="scrollTrack" class="scroll-track" aria-label="Scrollable diamond ring animation">
+      <div class="sticky-stage">
+        <canvas id="jewelryCanvas"></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <!-- Beat 01: Hero Closed (0% - 14%) -->
+        <article class="story-beat beat-hero" data-start="0.00" data-end="0.14" data-fade="0.04">
+          <p class="eyebrow">HAUTE JOAILLERIE · 120-FRAME SEQUENCE</p>
+          <h1>Light, suspended.</h1>
+          <p class="subcopy">Scroll gently to lift the solitaire, bloom the sixteen-stone halo, and reveal the sculpted 18k &amp; 22k gold gallery.</p>
+          <div class="scroll-cue">
+            <span>Scroll</span>
+            <span class="cue-line"></span>
+          </div>
+        </article>
+
+        <!-- Beat 02: Rising Bloom (19% - 39%) -->
+        <article class="story-beat beat-top-left" data-start="0.19" data-end="0.39" data-fade="0.05">
+          <p class="eyebrow">01 · THE SETTING</p>
+          <h2>Six sculpted claws.</h2>
+          <p class="subcopy">
+            A 58-facet Tolkowsky round brilliant lifts clear of its 18k gold tulip crown while
+            sixteen pavé halo diamonds blossom outward around a warm gold seat.
+          </p>
+        </article>
+
+        <!-- Beat 03: Full Exploded View (43% - 62%) -->
+        <article class="story-beat beat-right-mid" data-start="0.43" data-end="0.62" data-fade="0.05">
+          <p class="eyebrow">02 · LAYERED GOLDWORK</p>
+          <h2>18k &amp; 22k yellow gold.</h2>
+          <p class="subcopy">
+            Twin tapered cathedral shoulders, twelve graduated shoulder pavé stones,
+            and a concealed burnished gold filigree gallery inlaid with twin secret rubies.
+          </p>
+        </article>
+
+        <!-- Beat 04: 3/4 Orbit Inspection (65% - 82%) -->
+        <article class="story-beat beat-bottom-left" data-start="0.65" data-end="0.82" data-fade="0.05">
+          <p class="eyebrow">03 · DISPERSION</p>
+          <h2>Fire inside geometry.</h2>
+          <p class="subcopy">
+            RGB-dispersive refraction splits warm studio light across every pavilion facet,
+            framed by an inner 22k gold comfort sleeve.
+          </p>
+        </article>
+
+        <!-- Beat 05: Reassembly Finale (88% - 100%) -->
+        <article class="story-beat beat-bottom-right" data-start="0.88" data-end="1.00" data-fade="0.045">
+          <p class="eyebrow">04 · FINALE</p>
+          <h2>One silent embrace.</h2>
+          <p class="subcopy">Rendered in Blender 5.2 Cycles CUDA and scrubbed smoothly on HTML5 Canvas.</p>
+        </article>
+
+        <!-- Floating playback & scrub bar -->
+        <div class="control-dock" aria-label="Sequence playback controls">
+          <button id="playBtn" class="play-btn" type="button" aria-label="Play animation preview">
+            <span id="playIcon" class="play-icon">&#9654;</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <input
+            id="scrubRange"
+            class="scrub-range"
+            type="range"
+            min="0"
+            max="119"
+            step="1"
+            value="0"
+            aria-label="Scrub animation frame"
+          />
+          <button id="topBtn" class="reset-btn" type="button" title="Back to top">Top</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-section">
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Center Stone</span>
+          <span class="spec-value">58-Facet Brilliant</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Accent Stones</span>
+          <span class="spec-value">16 Halo · 12 Pavé · 2 Rubies</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Frames</span>
+          <span class="spec-value">120 WebP · 1280&times;720</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Renderer</span>
+          <span class="spec-value">Blender 5.2 Cycles</span>
+        </div>
+      </div>
+      <p class="specs-note">
+        Source scene: <code>jewelry/blender/luxury_jewelry.blend</code> &middot; Build script:
+        <code>jewelry/blender/build_jewelry.py</code> &middot; Frames: <code>jewelry/frames/frame_0001.webp – frame_0120.webp</code>
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
